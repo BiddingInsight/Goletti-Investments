@@ -1,0 +1,6 @@
+{
+  "name": "Goletti Investments",
+  "description": "Independent information systems assurance, IT governance, cybersecurity audit, AI deployment assurance, and executive advisory by Goletti Investments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
