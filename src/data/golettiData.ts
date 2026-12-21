@@ -77,6 +77,81 @@ export const ASSETS = {
   brochure: '/assets/aistudio/Goletti_Investments__1___1__ef5581fb.png',
 };
 
+export const MAGAZINE_IMAGES = {
+  serverAudit: '/src/assets/images/mag_server_audit_1797834650729.jpg',
+  cyberShield: '/src/assets/images/mag_cyber_shield_1797834651888.jpg',
+  aiGovernance: '/src/assets/images/mag_ai_governance_1797834650654.jpg',
+  boardroomTech: '/src/assets/images/mag_boardroom_tech_1797834652846.jpg',
+  sapAnalytics: '/src/assets/images/mag_sap_analytics_1797834651803.jpg',
+  digitalFraud: '/src/assets/images/mag_digital_fraud_1797834652328.jpg',
+};
+
+export const SERVICE_VISUALS: Record<
+  string,
+  { src: string; figure: string; caption: string; alt: string }
+> = {
+  'is-audit': {
+    src: MAGAZINE_IMAGES.serverAudit,
+    figure: 'FIG. 01',
+    caption: 'Core data-center infrastructure & ITGC control architecture.',
+    alt: 'Enterprise data center server corridor lit in cerulean blue and gold',
+  },
+  'cyber-audit': {
+    src: MAGAZINE_IMAGES.cyberShield,
+    figure: 'FIG. 02',
+    caption: 'Perimeter defense & network topology monitoring review.',
+    alt: 'Cybersecurity workstation displaying network node topology',
+  },
+  'it-governance': {
+    src: MAGAZINE_IMAGES.boardroomTech,
+    figure: 'FIG. 03',
+    caption: 'Aligning executive oversight, charters, and IT strategy.',
+    alt: 'Sunlit modern glass boardroom with laptops for IT governance',
+  },
+  'internal-audit': {
+    src: MAGAZINE_IMAGES.sapAnalytics,
+    figure: 'FIG. 04',
+    caption: 'Independent testing, reporting, and remediation discipline.',
+    alt: 'Minimalist executive desk with laptop analytics and brass pen',
+  },
+  'it-pm': {
+    src: MAGAZINE_IMAGES.boardroomTech,
+    figure: 'FIG. 05',
+    caption: 'Structured delivery governance across system upgrades.',
+    alt: 'Executive strategy boardroom overlooking modern skyline',
+  },
+  'ai-assurance': {
+    src: MAGAZINE_IMAGES.aiGovernance,
+    figure: 'FIG. 06',
+    caption: 'Independent controls governing enterprise AI deployment.',
+    alt: 'Translucent sky-blue glass microchip on gold circuit pathways',
+  },
+  'isaca-prep': {
+    src: MAGAZINE_IMAGES.sapAnalytics,
+    figure: 'FIG. 07',
+    caption: 'Practitioner-led mastery across CISA, CISM, CRISC & AAIA.',
+    alt: 'Clean laptop workstation and glasses on crisp white marble desk',
+  },
+  'sap-advisory': {
+    src: MAGAZINE_IMAGES.serverAudit,
+    figure: 'FIG. 08',
+    caption: 'SAP Basis, SD, MM, Projects & HCM automated control reviews.',
+    alt: 'Modern enterprise server infrastructure for ERP hosting',
+  },
+  'fraud-risk': {
+    src: MAGAZINE_IMAGES.digitalFraud,
+    figure: 'FIG. 09',
+    caption: 'High-speed payment channel monitoring & forensic signals.',
+    alt: 'Optical fiber strands and gold processor pins illuminated in blue and gold',
+  },
+  'data-procurement': {
+    src: MAGAZINE_IMAGES.digitalFraud,
+    figure: 'FIG. 10',
+    caption: 'SQL interrogation, reporting integrity & hardware evaluation.',
+    alt: 'Precision gold microchip pins and sky-blue fiber optics',
+  },
+};
+
 export const COMPANY_INFO = {
   name: 'Goletti Investments',
   tagline: 'Grow your IS infrastructure with confidence and ensure digital transformation.',
@@ -510,6 +585,7 @@ export const CAREER_TIMELINE: CareerRole[] = [
       'Prepared IT audit and advisory proposals, realistic budgets, and resource plans.',
       'Tested IT General Controls and Automated Controls across complex enterprise environments.',
       'Led engagements spanning Namibia, South Africa (Cartrack), and the Netherlands (KLM, MUFG Bank, Wavin, VolkerWessels, and more).',
+      'Supervised and coached team members, cleared review notes, and prepared executive client deliverables.',
       'Aligned control deficiencies and remediation timelines with management and financial audit teams.',
     ],
   },
@@ -526,6 +602,52 @@ export const CAREER_TIMELINE: CareerRole[] = [
       'Executed design and operating effectiveness testing for ITGC and automated controls.',
       'Supervised, coached, and reviewed workpapers prepared by junior audit team members.',
       'Authored management letters and coordinated control reliance with financial auditors.',
+    ],
+  },
+  {
+    id: 'deloitte-auditor',
+    period: '2016 – 2017',
+    role: 'IT Auditor – Risk Advisory',
+    organization: 'Deloitte Namibia',
+    location: 'Namibia',
+    summary:
+      'Executed external financial statement IT audits, Cyber business continuity advisory, and PCI DSS / IT governance reviews across diverse platforms and industries.',
+    highlights: [
+      'Tested general IT and application/automated controls across SAP, Windows, Unix, Oracle DB, MS SQL, and Dynamics AX.',
+      'Supported Cyber practice advisory engagements helping clients establish business continuity and resilience programs.',
+      'Delivered multi-sector audits spanning financial services, telecommunications, consumer, energy, and public institutions.',
+      'Conducted PCI DSS compliance and IT governance effectiveness reviews.',
+    ],
+  },
+  {
+    id: 'lex-sap',
+    period: '2014 – 2016',
+    role: 'Applications Developer / SAP Specialist',
+    organization: 'LEX IT Consultant',
+    location: 'Namibia',
+    summary:
+      'Combined SAP Basis administration, module user training, UAT support, and desktop/web software debugging while collaborating with external auditors on new SAP deployments.',
+    highlights: [
+      'Managed SAP Basis administration: ERP installation, updates, upgrades, and ongoing system maintenance.',
+      'Administered user accounts, authorization roles, and profiles while handling change requests and error debugging.',
+      'Trained end users across SAP Sales & Distribution (SD), Project Systems (PS), and Customer Service modules.',
+      'Assisted external auditors (KPMG) with testing and auditing of the new SAP implementation.',
+      'Debugged and tested desktop and web applications as a junior software developer.',
+    ],
+  },
+  {
+    id: 'silnam-intern',
+    period: '2014',
+    role: 'Junior Software Intern',
+    organization: 'SILNAM IT Solutions',
+    location: 'Namibia',
+    summary:
+      'Foundational internship developing Oracle APEX enterprise systems, testing national public-sector portals, authoring user manuals, and researching modern portal architectures.',
+    highlights: [
+      'Developed components on the SILNAM SILTRACK System (Oracle APEX database application platform).',
+      'Tested public-sector applications including BIPA, NBC Online Inquiry System, Deeds Kiosk (Ministry of Lands & Resettlement), Tender Registration System (Ministry of Finance), and Social Security Web Portal.',
+      'Built operational reports for Namibia Airports Company and MVA Fund using Oracle Reports Builder.',
+      'Documented system requirements, test scripts, and user manuals; researched Oracle WebCenter Portal and Liferay Portal.',
     ],
   },
 ];
@@ -553,13 +675,101 @@ export const EDUCATION = [
 
 export const CREDENTIALS_LIST = [
   { title: 'CISA', detail: 'Certified Information Systems Auditor' },
-  { title: 'CRISC', detail: 'Certified in Risk & Information Systems Control' },
+  {
+    title: 'CRISC',
+    detail: 'Certified in Risk & Information Systems Control (exam retake pending)',
+  },
+  {
+    title: 'CISM',
+    detail: 'Certified Information Security Manager (exam retake pending)',
+  },
+  {
+    title: 'Internal Audit Practitioner',
+    detail: 'Internal Audit Practitioner (IAP)',
+  },
   { title: 'COBIT 2019', detail: 'Foundation Certification' },
   { title: 'SAP Fundamentals', detail: 'ES Fundamentals of SAP, Certified (2017)' },
   { title: 'Cyber Security', detail: 'Cyber Security Certificate' },
   { title: 'VISA Fraud', detail: 'Introduction to Fraud Certification' },
-  { title: 'IIA Member', detail: 'Institute of Internal Auditors' },
   { title: 'CIA (Pending)', detail: 'Certified Internal Auditor Candidate' },
+];
+
+export const MEMBERSHIPS_LIST = [
+  {
+    title: 'ISACA',
+    detail: 'Member · Past Secretary of the Board, Windhoek Chapter (2019–2021)',
+  },
+  {
+    title: 'IIA',
+    detail: 'Institute of Internal Auditors Member',
+  },
+  {
+    title: 'SBN IT Management Committee (former)',
+    detail: 'Former Committee Member, Standard Bank Namibia',
+  },
+];
+
+export const TECHNOLOGY_PLATFORMS = [
+  'SAP (SD, MM, PS, HCM, CS & Basis)',
+  'Oracle DB & Oracle APEX',
+  'Oracle Reports Builder',
+  'MS SQL & SQL Reporting',
+  'Microsoft Dynamics AX',
+  'Windows & Unix Systems',
+  'Oracle WebCenter & Liferay Portal',
+];
+
+export const AUDIT_FRAMEWORKS_GROUPS = [
+  {
+    label: 'ISACA',
+    items: ['COBIT 2019', 'ITAF', 'Risk IT', 'Val IT', 'DTEF (Digital Trust)'],
+  },
+  {
+    label: 'IIA',
+    items: [
+      'Global Internal Audit Standards',
+      'IPPF',
+      'Three Lines Model',
+      'GTAG Guides',
+    ],
+  },
+  {
+    label: 'NIST',
+    items: [
+      'NIST CSF 2.0',
+      'NIST SP 800-53',
+      'NIST SP 800-37 (RMF)',
+      'NIST AI RMF',
+    ],
+  },
+  {
+    label: 'Other Audit & Governance',
+    items: [
+      'ISO/IEC 27001 & 27002',
+      'ISO/IEC 38500',
+      'ISO/IEC 42001',
+      'ISO 22301 (BCM)',
+      'ISO 31000',
+      'COSO IC & ERM',
+      'King IV',
+      'PCI DSS',
+      'ITIL 4',
+      'SOC 1 / SOC 2 (ISAE 3402)',
+      'ISA 315 (ITGC)',
+      'CIS Controls',
+      'OWASP Top 10',
+    ],
+  },
+];
+
+export const INTERESTS = [
+  'Technology & Innovation',
+  'Risk Management',
+  'Marathon & Motorsports',
+  'Data Analysis via SQL & Reporting',
+  'Training & Transferring Knowledge',
+  'AI Developments & Industry',
+  'Learning',
 ];
 
 export const REFEREES: Referee[] = [
@@ -808,5 +1018,78 @@ export const PORTFOLIO_CLIENTS: PortfolioClient[] = [
     engagementType: 'Technology & Mobility IT Audit',
     context: 'Deloitte South Africa risk advisory engagement assessing controls within a high-scale telematics business.',
     scope: ['Core Platform Control Review', 'Automated Control Assurance', 'Deficiency Remediation Guidance'],
+  },
+  // Early Career & Public-Sector Systems Experience (2014–2016)
+  {
+    id: 'bipa',
+    name: 'BIPA',
+    region: 'Namibia',
+    sector: 'Public & Education',
+    engagementType: 'Application Testing & Support',
+    context: 'Public-sector systems testing engagement delivered during foundational software development work at SILNAM IT Solutions (2014).',
+    scope: ['System & Application Testing', 'Requirements Documentation', 'User Manual Preparation'],
+  },
+  {
+    id: 'nbc',
+    name: 'NBC',
+    region: 'Namibia',
+    sector: 'Infrastructure & Corporate',
+    engagementType: 'Online Inquiry System Testing',
+    context: 'Testing and quality assurance for the Namibian Broadcasting Corporation online inquiry application (2014).',
+    scope: ['Functional & Application Testing', 'Defect Tracking & Documentation', 'End-User Readiness Support'],
+  },
+  {
+    id: 'ministry-lands',
+    name: 'Ministry of Lands & Resettlement',
+    region: 'Namibia',
+    sector: 'Public & Education',
+    engagementType: 'Deeds Kiosk Application Testing',
+    context: 'Quality testing and documentation for the public Deeds Kiosk system serving land registration workflows (2014).',
+    scope: ['Kiosk Application Testing', 'Process & Requirement Notes', 'User Documentation'],
+  },
+  {
+    id: 'ministry-finance',
+    name: 'Ministry of Finance',
+    region: 'Namibia',
+    sector: 'Public & Education',
+    engagementType: 'Tender Registration System',
+    context: 'Application testing and verification for the national tender registration system at SILNAM IT Solutions (2014).',
+    scope: ['System Workflow Testing', 'Validation & Defect Checks', 'User Guide Documentation'],
+  },
+  {
+    id: 'ssc',
+    name: 'Social Security Commission',
+    region: 'Namibia',
+    sector: 'Public & Education',
+    engagementType: 'Public Web Portal Testing',
+    context: 'Web portal testing supporting accessible digital social security services (2014).',
+    scope: ['Web Portal Testing', 'Usability & Error Verification', 'Technical Research Support'],
+  },
+  {
+    id: 'nac',
+    name: 'Namibia Airports Company',
+    region: 'Namibia',
+    sector: 'Infrastructure & Corporate',
+    engagementType: 'Oracle Reporting Solutions',
+    context: 'Custom operational reporting developed using Oracle Reports Builder (2014).',
+    scope: ['Oracle Reports Builder Design', 'Database Query Reporting', 'Requirements Alignment'],
+  },
+  {
+    id: 'mva-fund',
+    name: 'MVA Fund',
+    region: 'Namibia',
+    sector: 'Public & Education',
+    engagementType: 'Oracle Reporting Solutions',
+    context: 'Structured management reporting built in Oracle Reports Builder for Motor Vehicle Accident Fund workflows (2014).',
+    scope: ['Report Development & Testing', 'Data Accuracy Checks', 'User Documentation'],
+  },
+  {
+    id: 'kpmg-sap-collab',
+    name: 'KPMG (SAP Audit Collaboration)',
+    region: 'Namibia',
+    sector: 'Banking & Finance',
+    engagementType: 'New SAP System Testing Support',
+    context: 'Supported external KPMG auditors with testing, access verification, and audit walkthroughs for a newly deployed SAP ERP environment (2014–2016).',
+    scope: ['SAP Implementation Audit Support', 'Roles & Access Testing', 'ERP Change & Basis Documentation'],
   },
 ];

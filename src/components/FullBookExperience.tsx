@@ -255,11 +255,17 @@ export function FullBookExperience({
                   </p>
                 </div>
 
-                <div className="flex flex-col items-end text-right">
-                  <BrandLogo variant="dark" size="sm" />
-                  <p className="mt-1.5 text-[9px] sm:text-[10px] font-semibold text-gold-200 tracking-wider drop-shadow">
-                    CISA · CRISC
+                <div className="max-w-[130px] sm:max-w-[160px] flex flex-col items-end text-right">
+                  <div className="w-6 h-[2px] bg-gold-400 mb-1.5" />
+                  <p className="text-[10px] sm:text-[11px] font-bold text-white leading-tight drop-shadow whitespace-nowrap">
+                    {COMPANY_INFO.founderName}
                   </p>
+                  <p className="text-[9px] sm:text-[9.5px] text-gold-200 leading-tight mt-0.5 drop-shadow">
+                    CISA · IAP
+                  </p>
+                  <div className="mt-2.5">
+                    <BrandLogo variant="dark" size="sm" />
+                  </div>
                 </div>
               </div>
 
@@ -268,11 +274,8 @@ export function FullBookExperience({
                 <p className="text-[10px] sm:text-[10.5px] font-bold tracking-[0.2em] text-gold-300">
                   INSIDE THIS ISSUE
                 </p>
-                <h1 className="mt-1 font-serif text-[1.45rem] sm:text-[1.85rem] leading-[1.06] font-semibold text-white">
-                  {COMPANY_INFO.founderName}:{' '}
-                  <span className="font-normal italic text-gold-200">
-                    Building Resilient Digital Institutions
-                  </span>
+                <h1 className="mt-1 font-serif text-[1.5rem] sm:text-[1.95rem] leading-[1.06] font-normal italic text-gold-200">
+                  Building Resilient Digital Institutions
                 </h1>
 
                 {/* The 5 Navigation Tabs Incorporated Directly as Magazine Coverlines */}

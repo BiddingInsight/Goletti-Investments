@@ -13,14 +13,20 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  AUDIT_FRAMEWORKS_GROUPS,
   CAREER_TIMELINE,
   CERTIFICATION_TRACKS,
   COMPANY_INFO,
   CREDENTIALS_LIST,
   EDUCATION,
+  INTERESTS,
+  MAGAZINE_IMAGES,
+  MEMBERSHIPS_LIST,
   PORTFOLIO_CLIENTS,
   REFEREES,
+  SERVICE_VISUALS,
   SERVICES,
+  TECHNOLOGY_PLATFORMS,
   type CertificationTrack,
   type PortfolioClient,
   type ServiceCategory,
@@ -28,6 +34,12 @@ import {
 } from '../data/golettiData';
 import { BrandLogo, FounderPortrait } from './BrandMark';
 import { CertificationEmblems } from './CertificationEmblems';
+import {
+  AssuranceArchitectureDiagram,
+  CareerArcGraphic,
+  MagazinePhotoFrame,
+  PortfolioDataGraphic,
+} from './MagazineGraphics';
 
 /**
  * SPREAD 1: Preface & Interactive Table of Contents
@@ -47,36 +59,38 @@ export function PrefaceLeftPage({ onJumpSpread }: { onJumpSpread: (idx: number) 
           {COMPANY_INFO.tagline}
         </h2>
 
-        <div className="my-4 h-px bg-gold-400/75 w-16" />
+        <div className="my-3.5">
+          <MagazinePhotoFrame
+            src={MAGAZINE_IMAGES.boardroomTech}
+            alt="Sunlit modern glass boardroom representing executive IT governance"
+            figure="FIG. 00"
+            caption="Independent governance & digital systems assurance."
+            heightClass="h-28 sm:h-32"
+          />
+        </div>
 
-        <p className="editorial-dropcap text-[14.5px] leading-[1.68] text-slate-800">
+        <p className="editorial-dropcap text-[13.5px] leading-[1.6] text-slate-800">
           We provide independent assurance of information systems and artificial intelligence
           deployment. Grounded in Big Four risk advisory and banking technology leadership,
           Goletti Investments guides boards, executives, and technical teams through
           high-stakes assurance, governance, cybersecurity, and digital transformation.
         </p>
 
-        <div className="mt-6 border-y border-navy-900/20 py-4 grid grid-cols-2 gap-x-6 gap-y-4">
+        <div className="mt-4 border-y border-navy-900/20 py-3 grid grid-cols-2 gap-x-6 gap-y-2.5">
           {[
-            { value: '8+ Years', label: 'IT audit & risk leadership' },
-            { value: '23 Clients', label: 'Financial, public & corporate' },
+            { value: '10+ Years', label: 'IT, SAP & audit leadership (since 2014)' },
+            { value: `${PORTFOLIO_CLIENTS.length} Entities`, label: 'Prior audit & career engagements' },
             { value: '3 Countries', label: 'Namibia · SA · Netherlands' },
             { value: '10 Chapters', label: 'Core advisory services' },
           ].map((stat) => (
             <div key={stat.label}>
-              <p className="font-serif text-[1.8rem] font-semibold text-navy-900 tabular-nums leading-none">
+              <p className="font-serif text-[1.55rem] font-semibold text-navy-900 tabular-nums leading-none">
                 {stat.value}
               </p>
-              <p className="mt-1 text-[11px] text-slate-600 leading-snug">{stat.label}</p>
+              <p className="mt-0.5 text-[10.5px] text-slate-600 leading-snug">{stat.label}</p>
             </div>
           ))}
         </div>
-
-        <blockquote className="mt-5 text-center px-3 py-3 border-b border-gold-400/50">
-          <p className="font-serif italic text-lg text-navy-900 leading-snug">
-            “Translating complex technology and AI risk into clear, defensible board decisions.”
-          </p>
-        </blockquote>
       </div>
 
       <div className="mt-5 pt-3 flex items-end justify-between gap-4">
@@ -210,9 +224,9 @@ export function AboutLeftPage() {
             {COMPANY_INFO.founderCredentials} · Technology &amp; Operations Audit Leader
           </p>
           <p className="mt-2.5 text-[13px] leading-relaxed text-slate-700">
-            Over eight years delivering IT audit, risk advisory, and operational assurance
-            across Deloitte Namibia, South Africa, and the Netherlands, Bank Windhoek
-            Holdings, Standard Bank Namibia, and GIPF.
+            Over ten years (since 2014) progressing from software internship and SAP Basis
+            administration through Deloitte Risk Advisory in Namibia, South Africa, and the
+            Netherlands, Bank Windhoek Holdings, Standard Bank Namibia, and GIPF.
           </p>
         </div>
       </div>
@@ -220,7 +234,7 @@ export function AboutLeftPage() {
       <div className="mt-5 pt-4 border-t border-slate-200/90 space-y-2.5 text-[13px] text-slate-700 leading-relaxed">
         <p>
           Past Secretary of the Board for the ISACA Windhoek Chapter, active member of
-          the Institute of Internal Auditors (IIA), and contributor to the Standard Bank
+          the Institute of Internal Auditors (IIA), and former member of the Standard Bank
           Namibia IT Management Committee.
         </p>
         <div className="flex items-start gap-2.5 p-3 rounded-lg bg-surface/80 border border-slate-200/80">
@@ -230,6 +244,8 @@ export function AboutLeftPage() {
             award honoring excellence in assurance execution and workpaper rigor.
           </p>
         </div>
+
+        <CareerArcGraphic />
       </div>
 
       <div className="mt-5 pt-4 border-t border-slate-200/90">
@@ -304,7 +320,7 @@ export function AboutRightPage() {
 
       {subTab === 'timeline' && (
         <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-[156px] overflow-y-auto book-page-scroll pr-1">
             {CAREER_TIMELINE.map((role) => {
               const active = role.id === selectedRole.id;
               return (
@@ -312,15 +328,23 @@ export function AboutRightPage() {
                   key={role.id}
                   type="button"
                   onClick={() => setSelectedRoleId(role.id)}
-                  className={`px-2.5 py-1.5 rounded-md text-left border text-[11px] transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-md text-left border text-[10.5px] transition-colors cursor-pointer ${
                     active
                       ? 'bg-navy-900 border-navy-900 text-gold-200 font-semibold'
                       : 'bg-white border-slate-200 text-navy-900 hover:border-gold-500'
                   }`}
                 >
-                  <span className="tabular-nums block">{role.period.split('–')[0].trim()}</span>
-                  <span className={`block max-w-[110px] truncate ${active ? 'text-white/90' : 'text-slate-600'}`}>
-                    {role.organization.replace(' Holdings', '').replace(' Namibia, South Africa & Netherlands', '')}
+                  <span className="tabular-nums block leading-tight">{role.period}</span>
+                  <span
+                    className={`block truncate leading-tight mt-0.5 ${
+                      active ? 'text-white/90' : 'text-slate-600'
+                    }`}
+                  >
+                    {role.organization
+                      .replace(' Holdings', '')
+                      .replace(' Namibia, South Africa & Netherlands', ' (Multi)')
+                      .replace(' IT Solutions', '')
+                      .replace(' IT Consultant', '')}
                   </span>
                 </button>
               );
@@ -356,16 +380,67 @@ export function AboutRightPage() {
       )}
 
       {subTab === 'credentials' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 animate-page-reveal">
-          {CREDENTIALS_LIST.map((cred) => (
-            <div
-              key={cred.title}
-              className="p-3.5 rounded-lg bg-white border border-slate-200"
-            >
-              <p className="text-sm font-semibold text-navy-900">{cred.title}</p>
-              <p className="mt-0.5 text-xs text-slate-600 leading-snug">{cred.detail}</p>
+        <div className="space-y-4 animate-page-reveal">
+          <div>
+            <p className="text-[10.5px] font-bold tracking-[0.14em] text-navy-900 mb-2">
+              CERTIFICATIONS
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {CREDENTIALS_LIST.map((cred) => (
+                <div
+                  key={cred.title}
+                  className="p-2.5 rounded-lg bg-white border border-slate-200"
+                >
+                  <p className="text-[13px] font-semibold text-navy-900">{cred.title}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-600 leading-snug">{cred.detail}</p>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          <div className="pt-3 border-t border-slate-200">
+            <p className="text-[10.5px] font-bold tracking-[0.14em] text-gold-700 mb-2">
+              PROFESSIONAL MEMBERSHIPS
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {MEMBERSHIPS_LIST.map((mem) => (
+                <div
+                  key={mem.title}
+                  className="p-2.5 rounded-lg bg-surface/80 border border-slate-200"
+                >
+                  <p className="text-xs font-semibold text-navy-900">{mem.title}</p>
+                  <p className="mt-0.5 text-[10.5px] text-slate-600 leading-snug">{mem.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-slate-200 space-y-2">
+            <p className="text-[10.5px] font-bold tracking-[0.14em] text-gold-700">
+              PLATFORMS &amp; FRAMEWORKS
+            </p>
+            <div className="space-y-1.5 text-[11.5px] leading-snug text-slate-700">
+              <p>
+                <span className="font-semibold text-navy-900">Platforms:</span>{' '}
+                {TECHNOLOGY_PLATFORMS.join(' · ')}
+              </p>
+              {AUDIT_FRAMEWORKS_GROUPS.map((group) => (
+                <p key={group.label}>
+                  <span className="font-semibold text-navy-900">{group.label}:</span>{' '}
+                  {group.items.join(' · ')}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-slate-200">
+            <p className="text-[10.5px] font-bold tracking-[0.14em] text-gold-700 mb-1.5">
+              INTERESTS
+            </p>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              {INTERESTS.join(' · ')}
+            </p>
+          </div>
         </div>
       )}
 
@@ -465,8 +540,12 @@ export function ServicesIndexLeftPage({
         </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-gold-400/35">
-        <p className="text-[11px] font-medium text-slate-600 mb-2">
+      <div className="mt-4">
+        <AssuranceArchitectureDiagram />
+      </div>
+
+      <div className="mt-4 pt-3 border-t border-gold-400/35">
+        <p className="text-[11px] font-medium text-slate-600 mb-1.5">
           Exam Readiness Tracks
         </p>
         <div className="flex items-center justify-between gap-3">
@@ -555,6 +634,7 @@ export function ServiceDetailPage({
   const [selectedCert, setSelectedCert] = useState<CertificationTrack['id']>('CISA');
   const activeCert =
     CERTIFICATION_TRACKS.find((c) => c.id === selectedCert) ?? CERTIFICATION_TRACKS[0];
+  const visual = SERVICE_VISUALS[service.id];
 
   return (
     <div
@@ -563,38 +643,50 @@ export function ServiceDetailPage({
       }`}
     >
       <div>
-        <div className="flex items-center gap-2 text-xs text-gold-700 font-medium">
-          <span className="tabular-nums">Chapter {service.number}</span>
+        <div className="flex items-center gap-2 text-[11px] text-gold-700 font-bold tracking-wide">
+          <span className="tabular-nums">CHAPTER {service.number}</span>
           <span aria-hidden="true">·</span>
-          <span>{service.category}</span>
+          <span className="uppercase">{service.category}</span>
         </div>
 
-        <h2 className="mt-2 font-serif text-3xl sm:text-[2.1rem] leading-[1.1] text-navy-900 font-medium">
+        <h2 className="mt-1 font-serif text-[1.85rem] sm:text-[2rem] leading-[1.08] text-navy-950 font-semibold">
           {service.title}
         </h2>
 
-        <p className="mt-3.5 text-[14px] leading-relaxed text-slate-700">
+        {visual && (
+          <div className="mt-3">
+            <MagazinePhotoFrame
+              src={visual.src}
+              alt={visual.alt}
+              figure={visual.figure}
+              caption={visual.caption}
+              heightClass={service.id === 'isaca-prep' ? 'h-24 sm:h-28' : 'h-32 sm:h-36'}
+            />
+          </div>
+        )}
+
+        <p className="mt-3 text-[13px] leading-relaxed text-slate-700">
           {service.overview}
         </p>
 
         {service.id === 'isaca-prep' ? (
-          <div className="mt-4 pt-4 border-t border-slate-200/80">
-            <p className="text-[11px] font-semibold text-navy-900 mb-3">
-              Select a Certification Emblem to View Exam Domains
+          <div className="mt-3 pt-3 border-t border-slate-200/80">
+            <p className="text-[11px] font-semibold text-navy-900 mb-2">
+              Select a Certification Emblem
             </p>
             <CertificationEmblems
               selectedId={selectedCert}
               onSelect={setSelectedCert}
               compact
             />
-            <div className="mt-3 p-3.5 rounded-lg bg-white border border-slate-200">
+            <div className="mt-2.5 p-3 rounded-lg bg-white border border-slate-200">
               <p className="text-xs font-semibold text-navy-900">
                 {activeCert.name} — {activeCert.fullName}
               </p>
-              <ul className="mt-2 space-y-1 text-[12px] text-slate-700">
+              <ul className="mt-1.5 space-y-1 text-[11.5px] text-slate-700">
                 {activeCert.domains.map((domain, idx) => (
                   <li key={domain} className="flex items-start gap-2">
-                    <span className="text-[11px] font-semibold text-gold-700 tabular-nums shrink-0">
+                    <span className="text-[10.5px] font-semibold text-gold-700 tabular-nums shrink-0">
                       0{idx + 1}.
                     </span>
                     <span>{domain}</span>
@@ -604,13 +696,13 @@ export function ServiceDetailPage({
             </div>
           </div>
         ) : (
-          <div className="mt-5 pt-4 border-t border-slate-200/80">
-            <h3 className="text-xs font-semibold text-navy-900 tracking-wide mb-2.5">
+          <div className="mt-3.5 pt-3 border-t border-slate-200/80">
+            <h3 className="text-[11px] font-bold tracking-wider text-navy-900 uppercase mb-2">
               Key Deliverables
             </h3>
-            <ul className="space-y-2 text-[13px] text-slate-700 leading-snug">
+            <ul className="space-y-1.5 text-[12.5px] text-slate-700 leading-snug">
               {service.deliverables.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
+                <li key={item} className="flex items-start gap-2">
                   <Check className="w-3.5 h-3.5 text-gold-600 mt-0.5 shrink-0" />
                   <span>{item}</span>
                 </li>
@@ -697,11 +789,17 @@ export function PortfolioLeftPage({
   return (
     <div className="flex flex-col h-full">
       <p className="text-[11px] font-semibold tracking-[0.14em] text-gold-700">
-        INSTITUTIONAL LEDGER
+        PRIOR ENGAGEMENT LEDGER
       </p>
       <h2 className="mt-1 font-serif text-3xl font-medium text-navy-900">
-        Client Portfolio
+        Experience Portfolio
       </h2>
+
+      <p className="mt-2 p-2.5 rounded-md bg-gold-200/35 border border-gold-400/60 text-[10.5px] leading-snug text-navy-950">
+        <span className="font-bold">Disclaimer:</span> These are <span className="font-semibold">not clients of Goletti Investment CC</span>.
+        They represent prior clients served by Andreas Onesmus during his tenure at the audit firm
+        <span className="font-semibold"> Deloitte</span> and earlier employment roles.
+      </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-1 p-0.5 rounded-md bg-surface border border-slate-200 w-fit">
         {REGIONS.map((region) => (
@@ -835,9 +933,15 @@ export function PortfolioRightPage({
           </ul>
         </div>
 
-        <p className="mt-6 text-[11.5px] text-slate-500 leading-relaxed">
-          Reflects institutional experience gained by the principal across Deloitte Risk
-          Advisory, Bank Windhoek Holdings, Standard Bank Namibia, and GIPF.
+        <div className="mt-5">
+          <PortfolioDataGraphic />
+        </div>
+
+        <p className="mt-4 p-2.5 rounded-md bg-surface border border-slate-200 text-[10.5px] text-slate-600 leading-relaxed">
+          <span className="font-semibold text-navy-900">Caveat:</span> Not a client of Goletti
+          Investment CC. Listed to reflect prior experience gained by Andreas Onesmus at
+          Deloitte and earlier career roles since 2014 (SILNAM IT Solutions, LEX IT
+          Consultant, Bank Windhoek Holdings, Standard Bank Namibia, and GIPF).
         </p>
       </div>
 
@@ -884,6 +988,31 @@ function loadSavedInquiries(): SavedInquiry[] {
   }
 }
 
+function buildBriefEmailBody(inquiry: SavedInquiry): string {
+  return [
+    `Hello ${COMPANY_INFO.founderName},`,
+    '',
+    `I would like to discuss a consultation brief with ${COMPANY_INFO.name}.`,
+    '',
+    `Reference: ${inquiry.reference}`,
+    `Date: ${inquiry.createdAt}`,
+    `Name: ${inquiry.name}`,
+    `Organization: ${inquiry.organization}`,
+    `Email: ${inquiry.email}`,
+    `Telephone: ${inquiry.phone}`,
+    `Service of Interest: ${inquiry.service}`,
+    '',
+    'Scope / Inquiry:',
+    inquiry.message,
+  ].join('\n');
+}
+
+function buildMailtoHref(inquiry: SavedInquiry): string {
+  const subject = `Consultation Brief (${inquiry.reference}) – ${inquiry.service}`;
+  const body = buildBriefEmailBody(inquiry);
+  return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function ContactLeftPage({
   savedInquiries,
   onDownload,
@@ -915,8 +1044,9 @@ export function ContactLeftPage({
           Direct Correspondence
         </h2>
         <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-600">
-          This edition operates offline without connecting to external servers. Copy our
-          direct office details below or prepare a downloadable inquiry brief on the facing page.
+          Copy our direct office details below or prepare a consultation brief on the facing
+          page to open in your preferred email app addressed to{' '}
+          <span className="font-medium text-navy-900">{COMPANY_INFO.email}</span>.
         </p>
 
         <div className="mt-5 divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white overflow-hidden">
@@ -1016,6 +1146,12 @@ export function ContactLeftPage({
                   {item.reference} · {item.service}
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={buildMailtoHref(item)}
+                    className="text-navy-900 hover:text-gold-700 font-semibold"
+                  >
+                    Email
+                  </a>
                   <button
                     type="button"
                     onClick={() => onDownload(item)}
@@ -1060,6 +1196,17 @@ export function ContactRightPage({
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<SavedInquiry | null>(null);
+  const [copiedBody, setCopiedBody] = useState(false);
+
+  const handleCopyEmailBody = async (inquiry: SavedInquiry) => {
+    try {
+      await navigator.clipboard.writeText(buildBriefEmailBody(inquiry));
+      setCopiedBody(true);
+      window.setTimeout(() => setCopiedBody(false), 1800);
+    } catch {
+      setCopiedBody(false);
+    }
+  };
 
   const serviceOptions = Array.from(
     new Set([...SERVICES.map((s) => s.title), ...(preselectedService ? [preselectedService] : [])])
@@ -1112,9 +1259,15 @@ export function ContactRightPage({
             BRIEF PREPARED · {submitted.reference}
           </p>
           <h3 className="mt-1 font-serif text-3xl font-medium text-navy-900">
-            Saved locally for your correspondence.
+            Ready to send via your email app.
           </h3>
-          <dl className="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-[13px]">
+          <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+            Click <span className="font-semibold text-navy-900">Open in Email App</span> to
+            start a pre-filled draft to{' '}
+            <span className="font-semibold text-navy-900">{COMPANY_INFO.email}</span>, or
+            copy the message below for webmail. A copy is also saved on this device.
+          </p>
+          <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 text-[13px]">
             <div className="py-2 flex justify-between gap-3">
               <dt className="text-slate-500">Contact</dt>
               <dd className="text-navy-900 font-medium text-right">{submitted.name}</dd>
@@ -1133,26 +1286,48 @@ export function ContactRightPage({
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2.5 no-print">
+        <div className="mt-5 flex flex-wrap items-center gap-2 no-print">
+          <a
+            href={buildMailtoHref(submitted)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-navy-900 text-white text-xs font-medium hover:bg-navy-800 transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5 text-gold-300" />
+            <span>Open in Email App</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => handleCopyEmailBody(submitted)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-300 bg-white text-navy-900 text-xs font-medium hover:bg-surface cursor-pointer"
+          >
+            {copiedBody ? (
+              <Check className="w-3.5 h-3.5 text-gold-600" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+            <span>{copiedBody ? 'Copied' : 'Copy Message'}</span>
+          </button>
           <button
             type="button"
             onClick={() => onDownload(submitted)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-navy-900 text-white text-xs font-medium hover:bg-navy-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-300 bg-white text-navy-900 text-xs font-medium hover:bg-surface cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-gold-300" />
-            <span>Download (.txt)</span>
+            <Download className="w-3.5 h-3.5" />
+            <span>.txt</span>
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-300 bg-white text-navy-900 text-xs font-medium hover:bg-surface cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-300 bg-white text-navy-900 text-xs font-medium hover:bg-surface cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
           </button>
           <button
             type="button"
-            onClick={() => setSubmitted(null)}
+            onClick={() => {
+              setSubmitted(null);
+              setCopiedBody(false);
+            }}
             className="text-xs font-semibold text-gold-700 hover:text-navy-900 cursor-pointer ml-1"
           >
             New Brief
@@ -1279,13 +1454,16 @@ export function ContactRightPage({
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <span className="text-[11px] text-slate-500">
-          {savedInquiries.length > 0 ? `${savedInquiries.length} saved locally` : 'Offline local save'}
+          {savedInquiries.length > 0
+            ? `${savedInquiries.length} saved · drafts to ${COMPANY_INFO.email}`
+            : 'Opens email app & saves locally'}
         </span>
         <button
           type="submit"
-          className="px-4 py-2 rounded-md bg-navy-900 text-white text-xs font-medium hover:bg-navy-800 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-navy-900 text-white text-xs font-medium hover:bg-navy-800 transition-colors cursor-pointer shrink-0"
         >
-          Save Brief
+          <Mail className="w-3.5 h-3.5 text-gold-300" />
+          <span>Prepare &amp; Email Brief</span>
         </button>
       </div>
     </form>
