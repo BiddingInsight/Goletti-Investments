@@ -13,7 +13,7 @@ export default function App() {
   const handleInquireTopic = useCallback((topic: string) => {
     setPreselectedInquiry(topic);
     setHighlightedServiceId(null);
-    setSpreadIndex(10); // Flip directly to the Back Cover (Contact Us)
+    setSpreadIndex(11); // Flip directly to the Back Cover (Contact Us)
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 

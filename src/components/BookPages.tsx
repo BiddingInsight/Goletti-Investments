@@ -24,11 +24,13 @@ import {
   MEMBERSHIPS_LIST,
   PORTFOLIO_CLIENTS,
   REFEREES,
+  REFERENCE_LETTERS,
   SERVICE_VISUALS,
   SERVICES,
   TECHNOLOGY_PLATFORMS,
   type CertificationTrack,
   type PortfolioClient,
+  type ReferenceLetter,
   type ServiceCategory,
   type ServiceItem,
 } from '../data/golettiData';
@@ -129,7 +131,8 @@ export function TableOfContentsRightPage({
     { label: 'About Us — Leadership, Timeline & Credentials', spread: 2, pages: '03–04' },
     { label: 'Services — Interactive Practice Directory', spread: 3, pages: '05–06' },
     { label: 'Portfolio — Institutional Client Ledger', spread: 9, pages: '17–18' },
-    { label: 'Contact Us — Magazine Back Cover', spread: 10, pages: 'Back' },
+    { label: 'References — Endorsement Letter Summaries', spread: 10, pages: '19–20' },
+    { label: 'Contact Us — Magazine Back Cover', spread: 11, pages: 'Back' },
   ];
 
   return (
@@ -276,7 +279,11 @@ export function AboutLeftPage() {
   );
 }
 
-export function AboutRightPage() {
+export function AboutRightPage({
+  onJumpReferences,
+}: {
+  onJumpReferences?: () => void;
+} = {}) {
   const [subTab, setSubTab] = useState<'timeline' | 'credentials' | 'referees'>('timeline');
   const [selectedRoleId, setSelectedRoleId] = useState<string>(CAREER_TIMELINE[0].id);
 
@@ -464,9 +471,21 @@ export function AboutRightPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-slate-500">
-            Direct referee contact details are shared confidentially upon formal engagement request.
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] text-slate-500">
+              Direct referee contact details are shared confidentially upon formal engagement request.
+            </p>
+            {onJumpReferences && (
+              <button
+                type="button"
+                onClick={onJumpReferences}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-navy-900 hover:text-gold-700 cursor-pointer shrink-0"
+              >
+                <span>Read Letter Summaries</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -962,7 +981,110 @@ export function PortfolioRightPage({
 }
 
 /**
- * SPREAD 10: Contact Us (Office Details + Offline Local Brief Builder)
+ * SPREAD 10: Reference Letters (Editorial Summaries Only — No Scanned Images)
+ */
+function ReferenceSummaryCard({ letter }: { letter: ReferenceLetter }) {
+  return (
+    <article className="p-3.5 rounded-[4px] border border-navy-900/15 bg-white space-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <p className="text-[10px] font-bold tracking-[0.14em] text-gold-700 uppercase">
+          {letter.documentType}
+        </p>
+        <span className="text-[10px] font-semibold text-slate-500 tabular-nums">
+          {letter.date}
+        </span>
+      </div>
+
+      <div>
+        <h3 className="font-serif text-[1.18rem] font-semibold text-navy-950 leading-tight">
+          {letter.organization}
+        </h3>
+        <p className="text-[11px] text-slate-600 mt-0.5">
+          {letter.location} · Signed by{' '}
+          <span className="font-semibold text-navy-900">{letter.signatory}</span> (
+          {letter.signatoryRole})
+        </p>
+      </div>
+
+      <p className="text-[12px] leading-relaxed text-slate-700">{letter.summary}</p>
+
+      <ul className="space-y-1 text-[11.2px] text-slate-700 leading-snug pt-1.5 border-t border-slate-100">
+        {letter.highlights.map((item) => (
+          <li key={item} className="flex items-start gap-1.5">
+            <Check className="w-3 h-3 text-gold-600 mt-0.5 shrink-0" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {letter.fileNote && (
+        <p className="text-[10px] italic text-slate-500 pt-1 border-t border-slate-100">
+          {letter.fileNote}
+        </p>
+      )}
+    </article>
+  );
+}
+
+export function ReferencesLeftPage() {
+  const auditLetters = REFERENCE_LETTERS.filter((l) => l.category === 'Audit & Advisory');
+
+  return (
+    <div className="flex flex-col h-full">
+      <p className="text-[11px] font-semibold tracking-[0.14em] text-gold-700">
+        ENDORSEMENTS &amp; SERVICE RECORDS
+      </p>
+      <h2 className="mt-1 font-serif text-3xl font-medium text-navy-900 leading-tight">
+        Reference Letters
+      </h2>
+      <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600">
+        Concise executive summaries of written references and service certificates on file,
+        presented without reproducing original scans or private contact numbers.
+      </p>
+
+      <p className="mt-3 mb-2 text-[10px] font-bold tracking-[0.16em] text-navy-900 uppercase border-b border-navy-900/15 pb-1">
+        International &amp; Big Four Audit ({auditLetters.length})
+      </p>
+
+      <div className="space-y-2.5">
+        {auditLetters.map((letter) => (
+          <ReferenceSummaryCard key={letter.id} letter={letter} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ReferencesRightPage() {
+  const earlyLetters = REFERENCE_LETTERS.filter(
+    (l) => l.category === 'Engineering & Academic'
+  );
+
+  return (
+    <div className="flex flex-col justify-between h-full">
+      <div>
+        <p className="mb-2 text-[10px] font-bold tracking-[0.16em] text-navy-900 uppercase border-b border-navy-900/15 pb-1">
+          Software Engineering &amp; Academic Foundations ({earlyLetters.length})
+        </p>
+
+        <div className="space-y-2.5">
+          {earlyLetters.map((letter) => (
+            <ReferenceSummaryCard key={letter.id} letter={letter} />
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-3 pt-2.5 border-t border-slate-200 text-[10.5px] text-slate-500 leading-snug">
+        Certified and stamped copies of all six distinct letters (eight archived documents
+        including duplicate certified copies) are held on file and shared confidentially upon
+        formal request.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * SPREAD 11: Contact Us (Office Details + Offline Local Brief Builder)
  */
 interface SavedInquiry {
   reference: string;

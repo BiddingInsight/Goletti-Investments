@@ -22,6 +22,8 @@ import {
   PortfolioLeftPage,
   PortfolioRightPage,
   PrefaceLeftPage,
+  ReferencesLeftPage,
+  ReferencesRightPage,
   ServiceDetailPage,
   ServicesIndexLeftPage,
   ServicesIndexRightPage,
@@ -51,7 +53,8 @@ export const FULL_BOOK_SPREADS: SpreadMeta[] = [
   { index: 7, tab: 'services', leftHeader: 'FEATURE 07 · ACADEMY', rightHeader: 'FEATURE 08 · SAP SYSTEMS', title: 'ISACA & SAP', shortLabel: '07–08' },
   { index: 8, tab: 'services', leftHeader: 'FEATURE 09 · FORENSICS', rightHeader: 'FEATURE 10 · ANALYTICS', title: 'Fraud & Analytics', shortLabel: '09–10' },
   { index: 9, tab: 'portfolio', leftHeader: 'PORTFOLIO · CLIENT LEDGER', rightHeader: 'ENGAGEMENT DOSSIER', title: 'Portfolio', shortLabel: 'Portfolio' },
-  { index: 10, tab: 'contact', leftHeader: 'BACK COVER', rightHeader: 'CONTACT US', title: 'Back Cover · Contact', shortLabel: 'Contact' },
+  { index: 10, tab: 'about', leftHeader: 'REFERENCES · AUDIT & ADVISORY', rightHeader: 'ENGINEERING & ACADEMIC', title: 'References', shortLabel: 'References' },
+  { index: 11, tab: 'contact', leftHeader: 'BACK COVER', rightHeader: 'CONTACT US', title: 'Back Cover · Contact', shortLabel: 'Contact' },
 ];
 
 const MAGAZINE_NAV_ITEMS: { label: string; spread: number; tab: TabId }[] = [
@@ -59,7 +62,16 @@ const MAGAZINE_NAV_ITEMS: { label: string; spread: number; tab: TabId }[] = [
   { label: 'About Us', spread: 2, tab: 'about' },
   { label: 'Services', spread: 3, tab: 'services' },
   { label: 'Portfolio', spread: 9, tab: 'portfolio' },
-  { label: 'Contact Us', spread: 10, tab: 'contact' },
+  { label: 'Contact Us', spread: 11, tab: 'contact' },
+];
+
+const BOOKMARK_ITEMS: { label: string; spread: number; isActive: (idx: number) => boolean }[] = [
+  { label: 'Home', spread: 1, isActive: (idx) => idx === 1 },
+  { label: 'About Us', spread: 2, isActive: (idx) => idx === 2 },
+  { label: 'Services', spread: 3, isActive: (idx) => idx >= 3 && idx <= 8 },
+  { label: 'Portfolio', spread: 9, isActive: (idx) => idx === 9 },
+  { label: 'References', spread: 10, isActive: (idx) => idx === 10 },
+  { label: 'Back Cover', spread: 11, isActive: (idx) => idx === 11 },
 ];
 
 interface FullBookExperienceProps {
@@ -321,9 +333,9 @@ export function FullBookExperience({
   }
 
   /* ------------------------------------------------------------------ */
-  /* SPREAD 10: DEDICATED MAGAZINE BACK COVER (CONTACT US)               */
+  /* SPREAD 11: DEDICATED MAGAZINE BACK COVER (CONTACT US)               */
   /* ------------------------------------------------------------------ */
-  if (spreadIndex === 10) {
+  if (spreadIndex === 11) {
     return (
       <div className="w-full min-h-screen px-4 sm:px-8 py-6 sm:py-9 flex flex-col items-center justify-center animate-book-open">
         {/* Back Cover Magazine Frame matching exact TIME proportions & inviting blue + gold border */}
@@ -394,11 +406,11 @@ export function FullBookExperience({
         <div className="mt-5 w-full max-w-[920px] flex flex-wrap items-center justify-between gap-3 no-print">
           <button
             type="button"
-            onClick={() => goToSpread(9)}
+            onClick={() => goToSpread(10)}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-navy-900/25 bg-white text-navy-950 text-xs font-semibold hover:bg-surface transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-navy-800" />
-            <span>Back to Portfolio</span>
+            <span>Back to References</span>
           </button>
 
           <nav className="hidden sm:flex items-center gap-4 text-xs font-medium text-navy-900">
@@ -413,6 +425,9 @@ export function FullBookExperience({
             </button>
             <button type="button" onClick={() => goToSpread(9)} className="hover:text-gold-700 cursor-pointer">
               Portfolio
+            </button>
+            <button type="button" onClick={() => goToSpread(10)} className="hover:text-gold-700 cursor-pointer">
+              References
             </button>
           </nav>
 
@@ -430,7 +445,7 @@ export function FullBookExperience({
   }
 
   /* ------------------------------------------------------------------ */
-  /* SPREADS 1–9: CRISP TIME-STYLE INTERIOR MAGAZINE SPREADS             */
+  /* SPREADS 1–10: CRISP TIME-STYLE INTERIOR MAGAZINE SPREADS            */
   /* ------------------------------------------------------------------ */
   return (
     <div className="w-full max-w-[1340px] mx-auto px-4 sm:px-8 py-5 sm:py-8 flex flex-col items-center justify-center min-h-screen">
@@ -514,6 +529,7 @@ export function FullBookExperience({
                     onSelectClient={setSelectedClient}
                   />
                 )}
+                {spreadIndex === 10 && <ReferencesLeftPage />}
               </div>
 
               <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-slate-500 tabular-nums shrink-0">
@@ -537,7 +553,7 @@ export function FullBookExperience({
                   </button>
                   <button
                     type="button"
-                    onClick={() => goToSpread(10)}
+                    onClick={() => goToSpread(11)}
                     className="text-gold-700 hover:text-navy-950 cursor-pointer"
                   >
                     Contact
@@ -552,7 +568,9 @@ export function FullBookExperience({
                     onSelectService={(id, s) => goToSpread(s, id)}
                   />
                 )}
-                {spreadIndex === 2 && <AboutRightPage />}
+                {spreadIndex === 2 && (
+                  <AboutRightPage onJumpReferences={() => goToSpread(10)} />
+                )}
                 {spreadIndex === 3 && (
                   <ServicesIndexRightPage
                     activeCategory={serviceCategory}
@@ -575,6 +593,7 @@ export function FullBookExperience({
                     onInquireSimilar={onInquireTopic}
                   />
                 )}
+                {spreadIndex === 10 && <ReferencesRightPage />}
               </div>
 
               <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-slate-500 tabular-nums shrink-0">
@@ -590,10 +609,8 @@ export function FullBookExperience({
           aria-label="Magazine chapter tabs"
           className="hidden xl:flex flex-col justify-center gap-2 -ml-px z-10 no-print"
         >
-          {MAGAZINE_NAV_ITEMS.map((t) => {
-            const isActive =
-              t.tab === currentMeta.tab &&
-              (t.tab !== 'services' || (spreadIndex >= 3 && spreadIndex <= 8));
+          {BOOKMARK_ITEMS.map((t) => {
+            const isActive = t.isActive(spreadIndex);
             return (
               <button
                 key={t.label}
@@ -605,7 +622,7 @@ export function FullBookExperience({
                     : 'bg-navy-900 border-gold-300/50 text-white hover:bg-navy-800 hover:translate-x-0.5'
                 }`}
               >
-                {t.label === 'Contact Us' ? 'Back Cover' : t.label}
+                {t.label}
               </button>
             );
           })}
@@ -629,7 +646,7 @@ export function FullBookExperience({
             onClick={() => goToSpread(spreadIndex + 1)}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
-            <span>{spreadIndex === 9 ? 'Back Cover' : 'Next Page'}</span>
+            <span>{spreadIndex === 10 ? 'Back Cover' : 'Next Page'}</span>
             <ArrowRight className="w-3.5 h-3.5 text-gold-300" />
           </button>
         </div>
@@ -637,7 +654,7 @@ export function FullBookExperience({
         {/* Spread indicator dots */}
         <div className="flex flex-col items-center gap-1.5">
           <div className="flex items-center gap-1.5" aria-label="Jump to spread">
-            {FULL_BOOK_SPREADS.slice(1, 10).map((meta) => (
+            {FULL_BOOK_SPREADS.slice(1, 11).map((meta) => (
               <button
                 key={meta.index}
                 type="button"

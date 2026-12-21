@@ -71,6 +71,20 @@ export interface Referee {
   organization: string;
 }
 
+export interface ReferenceLetter {
+  id: string;
+  category: 'Audit & Advisory' | 'Engineering & Academic';
+  organization: string;
+  location: string;
+  date: string;
+  documentType: string;
+  signatory: string;
+  signatoryRole: string;
+  summary: string;
+  highlights: string[];
+  fileNote?: string;
+}
+
 export const ASSETS = {
   logo: '/assets/aistudio/goletti_logo_36815f46.png',
   portrait: '/assets/aistudio/IMG_0859_9a96dbaa.JPG',
@@ -802,6 +816,111 @@ export const REFEREES: Referee[] = [
     role: 'Senior Tech & Ops Manager',
     department: 'Technology & Operations',
     organization: 'Standard Bank Namibia',
+  },
+];
+
+export const REFERENCE_LETTERS: ReferenceLetter[] = [
+  {
+    id: 'deloitte-namibia-2020',
+    category: 'Audit & Advisory',
+    organization: 'Deloitte & Touche',
+    location: 'Windhoek, Namibia',
+    date: '12 May 2020',
+    documentType: 'Reference Letter',
+    signatory: 'Melanie Harrison',
+    signatoryRole: 'Director · Risk Advisory',
+    summary:
+      'Confirms Andreas joined Risk Advisory on 1 June 2016 as an IT Audit Consultant, completed his three-year training contract in May 2019, passed CISA in September 2018, and progressed to Supervisor IT Audit leading client engagements.',
+    highlights: [
+      'Notes international secondments to Deloitte Netherlands (4 months, Junior Manager, 2018) and Deloitte South Africa (3 months, Supervisor/Assistant Manager, 2020).',
+      'Cites engagements across Namibia, the Netherlands, and South Africa spanning banking, energy, aviation, telecoms, mining, and public institutions.',
+      'Commends diligence, high-quality delivery, fast learning, applied CISA/COBIT/CRISC knowledge, enthusiasm, and poise under demanding consulting conditions.',
+    ],
+  },
+  {
+    id: 'deloitte-nl-ref',
+    category: 'Audit & Advisory',
+    organization: 'Deloitte Risk Advisory B.V.',
+    location: 'Netherlands',
+    date: 'Oct 2018 – Jan 2019',
+    documentType: 'Reference Letter',
+    signatory: 'S.C. Alberga',
+    signatoryRole: 'Director',
+    summary:
+      'Confirms Andreas (Mr. A.G.S. Onesmus) served with Deloitte Risk Advisory B.V. in the Netherlands as a Junior Manager from 1 October 2018 through 31 January 2019.',
+    highlights: [
+      'Highlights strong professional qualifications, high motivation, and career ambition.',
+      'States his technical abilities and practical thoroughness were highly valued by both Deloitte leadership and clients.',
+      'Expresses confidence that his experience and capabilities position him for a successful career.',
+    ],
+  },
+  {
+    id: 'deloitte-nl-cert',
+    category: 'Audit & Advisory',
+    organization: 'Deloitte Risk Advisory B.V.',
+    location: 'Rotterdam, Netherlands',
+    date: '31 January 2019',
+    documentType: 'Certificate of Service',
+    signatory: 'S.C. Alberga',
+    signatoryRole: 'Director',
+    summary:
+      'Formal HR cover letter issued from Deloitte Rotterdam (Ref. 31422780/HR RS) at the close of Andreas’s Amsterdam assignment, certifying his completed period of service.',
+    highlights: [
+      'Officially closes the 1 October 2018 – 31 January 2019 Netherlands secondment.',
+      'Accompanied the formal service certificate issued for his completed tenure.',
+    ],
+  },
+  {
+    id: 'lexconsult-2015',
+    category: 'Engineering & Academic',
+    organization: 'LexConsult (Pty) Ltd',
+    location: 'Windhoek, Namibia',
+    date: '22 July 2015',
+    documentType: 'Reference Letter',
+    signatory: 'Wonder Mushonga (pp.)',
+    signatoryRole: 'Group General Manager',
+    summary:
+      'Recommends Andreas as an outstanding programmer and corporate webmaster who readily took on responsibility and mastered new technologies with eagerness.',
+    highlights: [
+      'Praises his blend of strong technical ability, warm personality, and coaching skills when supporting clients and building new applications.',
+      'Highlights teamwork, self-motivation, ability to work with minimal supervision, and consistent compliments from managers on professionalism and patience.',
+      'Endorses him warmly for scholarships and advanced academic opportunities.',
+    ],
+    fileNote: 'Includes both original stamped copy and police-certified copy (23 Feb 2016) on file.',
+  },
+  {
+    id: 'gt-science-2011',
+    category: 'Engineering & Academic',
+    organization: 'Gabriel Taapopi Secondary School',
+    location: 'Oshakati, Namibia',
+    date: '22 September 2011',
+    documentType: 'Academic Testimonial',
+    signatory: 'S. Stefanus',
+    signatoryRole: 'HOD Science · Mathematics Teacher',
+    summary:
+      'Testifies to Andreas’s Grade 12 studies (2010–2011), describing him as an intelligent, hardworking, and committed learner across mathematics and all subjects.',
+    highlights: [
+      'Backed by consistently strong academic performance across disciplines.',
+      'Notes maturity, responsibility, and the integrity to acknowledge mistakes and act to correct them.',
+      'Unreservedly recommends him for further study, bursaries, or study loans.',
+    ],
+  },
+  {
+    id: 'gt-principal-2011',
+    category: 'Engineering & Academic',
+    organization: 'Gabriel Taapopi Secondary School',
+    location: 'Oshakati, Namibia',
+    date: '08 September 2011',
+    documentType: 'Principal’s Recommendation',
+    signatory: 'Sakaria N.N. Eelu',
+    signatoryRole: 'Principal',
+    summary:
+      'Character endorsement confirming Andreas as a serious, high-achieving, and well-mannered student who demonstrated determination and active involvement in school life.',
+    highlights: [
+      'Notes strong engagement in both academic pursuits and extracurricular activities.',
+      'Expresses conviction in his potential to excel in any setting and recommends him for scholarships or career opportunities.',
+    ],
+    fileNote: 'Two official stamped copies on file (dated 08 Sep 2011; stamped 15 Sep & 28 Sep 2011).',
   },
 ];
 
