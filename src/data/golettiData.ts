@@ -172,7 +172,7 @@ export const COMPANY_INFO = {
   mandate:
     'We provide independent assurance of information systems and artificial intelligence deployment.',
   founderName: 'Andreas Onesmus',
-  founderCredentials: 'CISA, CRISC',
+  founderCredentials: 'CISA, IAP',
   founderRole: 'Principal · Information Systems Auditor & Advisory Lead',
   phone: '+264 81 677 4741',
   email: 'andreas.onesmus@gmail.com',
