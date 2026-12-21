@@ -176,6 +176,7 @@ export const COMPANY_INFO = {
   founderRole: 'Principal · Information Systems Auditor & Advisory Lead',
   phone: '+264 81 677 4741',
   email: 'andreas.onesmus@gmail.com',
+  companyEmail: 'golettiinvestments@gmail.com',
   addressLine1: 'Woodpecker Court, Unit 24',
   addressLine2: 'Long Island Street, Windhoek, Namibia',
   domainDisplay: 'www.golettiinvestments.com',

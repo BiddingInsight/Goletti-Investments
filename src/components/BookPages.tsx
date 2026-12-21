@@ -5,6 +5,8 @@ import {
   Check,
   Copy,
   Download,
+  Eye,
+  EyeOff,
   GraduationCap,
   Mail,
   MapPin,
@@ -1136,7 +1138,89 @@ function buildBriefEmailBody(inquiry: SavedInquiry): string {
 function buildMailtoHref(inquiry: SavedInquiry): string {
   const subject = `Consultation Brief (${inquiry.reference}) – ${inquiry.service}`;
   const body = buildBriefEmailBody(inquiry);
-  return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${COMPANY_INFO.email}?cc=${encodeURIComponent(COMPANY_INFO.companyEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function EmailRevealRow({
+  label,
+  value,
+  copyKey,
+  copiedKey,
+  onCopy,
+}: {
+  label: string;
+  value: string;
+  copyKey: string;
+  copiedKey: string | null;
+  onCopy: (key: string, val: string) => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const revealed = hovered || pinned;
+
+  return (
+    <div
+      className="px-4 py-3 flex items-center justify-between gap-3"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <button
+        type="button"
+        onClick={() => setPinned((prev) => !prev)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        aria-expanded={revealed}
+        aria-label={`${revealed ? 'Hide' : 'Reveal'} ${label}`}
+        className="flex items-center gap-2.5 min-w-0 text-left flex-1 cursor-pointer group"
+      >
+        <Mail className="w-4 h-4 text-gold-600 shrink-0" />
+        <div className="min-w-0">
+          <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase leading-none mb-1">
+            {label}
+          </p>
+          {revealed ? (
+            <span className="text-[13px] font-semibold text-navy-900 break-all block leading-tight">
+              {value}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 group-hover:text-navy-900 transition-colors leading-tight">
+              <span aria-hidden="true" className="tracking-[0.14em] text-navy-800/50 select-none">
+                ••••••@••••.com
+              </span>
+              <span className="text-[10.5px] text-gold-700 font-semibold">
+                Reveal
+              </span>
+            </span>
+          )}
+        </div>
+      </button>
+
+      <div className="flex items-center gap-2 shrink-0">
+        {revealed && (
+          <button
+            type="button"
+            onClick={() => onCopy(copyKey, value)}
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-navy-800 hover:text-gold-700 cursor-pointer"
+          >
+            {copiedKey === copyKey ? (
+              <Check className="w-3.5 h-3.5 text-gold-600" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+            <span>{copiedKey === copyKey ? 'Copied' : 'Copy'}</span>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setPinned((prev) => !prev)}
+          aria-label={`${pinned ? 'Hide' : 'Pin open'} ${label}`}
+          className="text-slate-400 hover:text-navy-900 cursor-pointer"
+        >
+          {pinned ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function ContactLeftPage({
@@ -1170,9 +1254,8 @@ export function ContactLeftPage({
           Direct Correspondence
         </h2>
         <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-600">
-          Copy our direct office details below or prepare a consultation brief on the facing
-          page to open in your preferred email app addressed to{' '}
-          <span className="font-medium text-navy-900">{COMPANY_INFO.email}</span>.
+          Hover over or click either email address below to reveal it, or prepare a
+          consultation brief on the facing page to open in your preferred email app.
         </p>
 
         <div className="mt-5 divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white overflow-hidden">
@@ -1193,22 +1276,21 @@ export function ContactLeftPage({
             </button>
           </div>
 
-          <div className="px-4 py-3 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Mail className="w-4 h-4 text-gold-600 shrink-0" />
-              <span className="text-sm font-semibold text-navy-900 truncate">
-                {COMPANY_INFO.email}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => handleCopy('email', COMPANY_INFO.email)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-navy-800 hover:text-gold-700 cursor-pointer shrink-0"
-            >
-              {copiedKey === 'email' ? <Check className="w-3.5 h-3.5 text-gold-600" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedKey === 'email' ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
+          <EmailRevealRow
+            label="Company Email"
+            value={COMPANY_INFO.companyEmail}
+            copyKey="company-email"
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
+
+          <EmailRevealRow
+            label="Principal Email"
+            value={COMPANY_INFO.email}
+            copyKey="email"
+            copiedKey={copiedKey}
+            onCopy={handleCopy}
+          />
 
           <div className="px-4 py-3 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
@@ -1389,8 +1471,8 @@ export function ContactRightPage({
           </h3>
           <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
             Click <span className="font-semibold text-navy-900">Open in Email App</span> to
-            start a pre-filled draft to{' '}
-            <span className="font-semibold text-navy-900">{COMPANY_INFO.email}</span>, or
+            start a pre-filled draft addressed to{' '}
+            <span className="font-semibold text-navy-900">{COMPANY_INFO.name}</span>, or
             copy the message below for webmail. A copy is also saved on this device.
           </p>
           <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 text-[13px]">
@@ -1581,7 +1663,7 @@ export function ContactRightPage({
       <div className="mt-4 flex items-center justify-between gap-3">
         <span className="text-[11px] text-slate-500">
           {savedInquiries.length > 0
-            ? `${savedInquiries.length} saved · drafts to ${COMPANY_INFO.email}`
+            ? `${savedInquiries.length} saved · opens email app`
             : 'Opens email app & saves locally'}
         </span>
         <button
