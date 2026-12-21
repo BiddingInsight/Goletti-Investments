@@ -242,9 +242,13 @@ export function AboutLeftPage() {
         </p>
         <div className="flex items-start gap-2.5 p-3 rounded-lg bg-surface/80 border border-slate-200/80">
           <Award className="w-4 h-4 text-gold-600 mt-0.5 shrink-0" />
-          <p className="text-xs text-navy-900">
-            <span className="font-semibold">Recognition for Audit Quality:</span> Formal
-            award honoring excellence in assurance execution and workpaper rigor.
+          <p className="text-xs text-navy-900 leading-snug">
+            <span className="font-semibold">
+              Audit Quality Commendation (Deloitte Namibia, 28 May 2019):
+            </span>{' '}
+            Recognized by the Business Unit Leader for Audit, Ramsay Mc Donald, for working
+            smarter on complex audits, driving process improvements, and mentoring colleagues
+            to succeed.
           </p>
         </div>
 
@@ -1075,9 +1079,9 @@ export function ReferencesRightPage() {
       </div>
 
       <p className="mt-3 pt-2.5 border-t border-slate-200 text-[10.5px] text-slate-500 leading-snug">
-        Certified and stamped copies of all six distinct letters (eight archived documents
-        including duplicate certified copies) are held on file and shared confidentially upon
-        formal request.
+        Certified and stamped copies of all seven distinct letters and commendations (nine
+        archived documents including duplicate certified copies) are held on file and shared
+        confidentially upon formal request.
       </p>
     </div>
   );

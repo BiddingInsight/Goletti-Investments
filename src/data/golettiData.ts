@@ -838,6 +838,22 @@ export const REFERENCE_LETTERS: ReferenceLetter[] = [
     ],
   },
   {
+    id: 'deloitte-audit-quality-2019',
+    category: 'Audit & Advisory',
+    organization: 'Deloitte & Touche',
+    location: 'Windhoek, Namibia',
+    date: '28 May 2019',
+    documentType: 'Letter of Commendation & Recognition',
+    signatory: 'Ramsay Mc Donald',
+    signatoryRole: 'Business Unit Leader for Audit',
+    summary:
+      'Formal recognition issued on behalf of the partners and managers of Deloitte Namibia acknowledging Andreas’s personal commitment to audit quality and the example set for the Namibian practice.',
+    highlights: [
+      'Nominated for working smarter—creating efficient, effective ways to resolve complex audit matters and helping teams embrace enhancements.',
+      'Commended for going the extra step to support colleagues’ growth and persisting until the team succeeds.',
+    ],
+  },
+  {
     id: 'deloitte-nl-ref',
     category: 'Audit & Advisory',
     organization: 'Deloitte Risk Advisory B.V.',
