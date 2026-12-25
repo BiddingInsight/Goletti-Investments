@@ -822,7 +822,7 @@ export function PortfolioLeftPage({
 
       <p className="mt-2 p-2.5 rounded-md bg-gold-200/35 border border-gold-400/60 text-[10.5px] leading-snug text-navy-950">
         <span className="font-bold">Disclaimer:</span> These are <span className="font-semibold">not clients of Goletti Investment CC</span>.
-        They represent prior clients served by Andreas Onesmus during his tenure at the audit firm
+        They represent prior clients served by Andreas German S Onesmus during his tenure at the audit firm
         <span className="font-semibold"> Deloitte</span> and earlier employment roles.
       </p>
 
@@ -964,7 +964,7 @@ export function PortfolioRightPage({
 
         <p className="mt-4 p-2.5 rounded-md bg-surface border border-slate-200 text-[10.5px] text-slate-600 leading-relaxed">
           <span className="font-semibold text-navy-900">Caveat:</span> Not a client of Goletti
-          Investment CC. Listed to reflect prior experience gained by Andreas Onesmus at
+          Investment CC. Listed to reflect prior experience gained by Andreas German S Onesmus at
           Deloitte and earlier career roles since 2014 (SILNAM IT Solutions, LEX IT
           Consultant, Bank Windhoek Holdings, Standard Bank Namibia, and GIPF).
         </p>

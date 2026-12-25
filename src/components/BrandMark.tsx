@@ -75,7 +75,7 @@ export function FounderPortrait({ className = '' }: PortraitFrameProps) {
   return (
     <img
       src={ASSETS.portrait}
-      alt="Andreas Onesmus, Principal of Goletti Investments"
+      alt="Andreas German S Onesmus, Principal of Goletti Investments"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`w-full h-full object-cover object-top ${className}`}

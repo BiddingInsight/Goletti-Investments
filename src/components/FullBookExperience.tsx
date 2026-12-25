@@ -267,9 +267,9 @@ export function FullBookExperience({
                   </p>
                 </div>
 
-                <div className="max-w-[130px] sm:max-w-[160px] flex flex-col items-end text-right">
+                <div className="max-w-[145px] sm:max-w-[190px] flex flex-col items-end text-right">
                   <div className="w-6 h-[2px] bg-gold-400 mb-1.5" />
-                  <p className="text-[10px] sm:text-[11px] font-bold text-white leading-tight drop-shadow whitespace-nowrap">
+                  <p className="text-[10px] sm:text-[11px] font-bold text-white leading-tight drop-shadow">
                     {COMPANY_INFO.founderName}
                   </p>
                   <p className="text-[9px] sm:text-[9.5px] text-gold-200 leading-tight mt-0.5 drop-shadow">

@@ -171,7 +171,7 @@ export const COMPANY_INFO = {
   tagline: 'Grow your IS infrastructure with confidence and ensure digital transformation.',
   mandate:
     'We provide independent assurance of information systems and artificial intelligence deployment.',
-  founderName: 'Andreas Onesmus',
+  founderName: 'Andreas German S Onesmus',
   founderCredentials: 'CISA, IAP',
   founderRole: 'Principal · Information Systems Auditor & Advisory Lead',
   phone: '+264 81 677 4741',
