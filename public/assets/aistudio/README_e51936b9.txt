@@ -1,0 +1,3 @@
+SHEYAVALI’S V1.5 — STATIC STORE DEMO
+Extract the ZIP and open index.html in a modern browser. No installation or internet connection is required. Upload index.html, style.css and app.js together to your static web host to publish.
+The canvas is a projected CAD-style illustration, not engineering geometry. Product illustrations are schematic. Cart is stored locally when browser storage is available. Checkout is an order preview only; no payment, stock, shipping, tax or backend integration. Prices are exactly as supplied; standalone expansion modules are cheaper than configured increments. No trademark registration claim is made.

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   RotateCcw,
+  ShoppingBag,
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -81,6 +82,7 @@ interface FullBookExperienceProps {
   onHighlightService: (id: string | null) => void;
   preselectedInquiry?: string;
   onInquireTopic: (topic: string) => void;
+  onOpenSheyavali?: () => void;
 }
 
 export function FullBookExperience({
@@ -90,6 +92,7 @@ export function FullBookExperience({
   onHighlightService,
   preselectedInquiry,
   onInquireTopic,
+  onOpenSheyavali,
 }: FullBookExperienceProps) {
   const [flipDirection, setFlipDirection] = useState<'open' | 'next' | 'prev'>('open');
   const [serviceCategory, setServiceCategory] = useState<ServiceCategory>('All');
@@ -311,12 +314,27 @@ export function FullBookExperience({
                     </button>
                   ))}
 
+                  {onOpenSheyavali && (
+                    <button
+                      type="button"
+                      onClick={onOpenSheyavali}
+                      className="group flex items-baseline gap-1.5 text-left cursor-pointer focus-visible:outline-gold-300"
+                    >
+                      <span className="text-[10px] font-bold text-gold-300 tabular-nums shrink-0">
+                        06
+                      </span>
+                      <span className="text-xs sm:text-[12.5px] font-bold text-gold-200 group-hover:text-white transition-colors underline decoration-gold-400/60 group-hover:decoration-white underline-offset-4 whitespace-nowrap">
+                        Board Game
+                      </span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => goToSpread(1)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-[3px] bg-gold-400 text-navy-950 text-[11px] font-bold tracking-wide hover:bg-gold-300 transition-colors cursor-pointer whitespace-nowrap justify-self-start sm:justify-self-end"
+                    className="col-span-2 sm:col-span-3 mt-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[3px] bg-gold-400 text-navy-950 text-[11px] font-bold tracking-wide hover:bg-gold-300 transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <BookOpen className="w-3 h-3" />
+                    <BookOpen className="w-3.5 h-3.5" />
                     <span>Open Issue</span>
                   </button>
                 </nav>
@@ -324,7 +342,32 @@ export function FullBookExperience({
             </div>
           </div>
 
-          <p className="mt-5 text-[11.5px] font-medium text-navy-900/80 text-center">
+          {onOpenSheyavali && (
+            <button
+              type="button"
+              onClick={onOpenSheyavali}
+              className="mt-4 w-full max-w-[495px] p-3.5 rounded-[6px] border-2 border-gold-400 bg-navy-950 text-white hover:bg-navy-900 transition-colors flex items-center justify-between gap-3 text-left cursor-pointer shadow-md group"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-md bg-gold-400 text-navy-950 flex items-center justify-center shrink-0">
+                  <ShoppingBag className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[9.5px] font-bold tracking-[0.18em] text-gold-300 uppercase leading-none">
+                    Physical Product · For Sale
+                  </p>
+                  <p className="mt-1 text-xs sm:text-[13px] font-semibold text-white truncate">
+                    Sheyavali’s Namibian Board Game Collection
+                  </p>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-[4px] bg-gold-400 text-navy-950 text-[11px] font-bold whitespace-nowrap shrink-0 group-hover:bg-gold-300 transition-colors">
+                Shop &amp; Build ↗
+              </span>
+            </button>
+          )}
+
+          <p className="mt-3.5 text-[11.5px] font-medium text-navy-900/80 text-center">
             Select any coverline above or click the portrait to open · Arrow keys turn pages
           </p>
         </div>
@@ -429,6 +472,11 @@ export function FullBookExperience({
             <button type="button" onClick={() => goToSpread(10)} className="hover:text-gold-700 cursor-pointer">
               References
             </button>
+            {onOpenSheyavali && (
+              <button type="button" onClick={onOpenSheyavali} className="font-bold text-gold-700 hover:text-navy-950 cursor-pointer">
+                Board Game
+              </button>
+            )}
           </nav>
 
           <button
@@ -566,6 +614,7 @@ export function FullBookExperience({
                   <TableOfContentsRightPage
                     onJumpSpread={(s) => goToSpread(s)}
                     onSelectService={(id, s) => goToSpread(s, id)}
+                    onOpenSheyavali={onOpenSheyavali}
                   />
                 )}
                 {spreadIndex === 2 && (
@@ -626,6 +675,15 @@ export function FullBookExperience({
               </button>
             );
           })}
+          {onOpenSheyavali && (
+            <button
+              type="button"
+              onClick={onOpenSheyavali}
+              className="mt-2 py-2.5 pl-2.5 pr-3 rounded-r-[4px] text-[10.5px] font-bold tracking-wide text-left border-y border-r bg-gold-400 border-gold-500 text-navy-950 hover:bg-gold-300 hover:translate-x-0.5 transition-all cursor-pointer whitespace-nowrap shadow-sm"
+            >
+              Board Game ↗
+            </button>
+          )}
         </div>
       </div>
 

@@ -125,9 +125,11 @@ export function PrefaceLeftPage({ onJumpSpread }: { onJumpSpread: (idx: number) 
 export function TableOfContentsRightPage({
   onJumpSpread,
   onSelectService,
+  onOpenSheyavali,
 }: {
   onJumpSpread: (idx: number) => void;
   onSelectService: (serviceId: string, spreadIdx: number) => void;
+  onOpenSheyavali?: () => void;
 }) {
   const sections = [
     { label: 'About Us — Leadership, Timeline & Credentials', spread: 2, pages: '03–04' },
@@ -169,6 +171,20 @@ export function TableOfContentsRightPage({
               </span>
             </button>
           ))}
+          {onOpenSheyavali && (
+            <button
+              type="button"
+              onClick={onOpenSheyavali}
+              className="w-full py-2 flex items-baseline justify-between gap-2 text-left group bg-gold-200/25 hover:bg-gold-200/45 px-1.5 -mx-1.5 rounded transition-colors cursor-pointer"
+            >
+              <span className="text-[13px] font-bold text-navy-950 truncate">
+                Sheyavali’s — Namibian Board Game Store
+              </span>
+              <span className="text-[10.5px] font-bold tracking-wider uppercase text-gold-700 shrink-0">
+                Shop ↗
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
