@@ -19,11 +19,22 @@ export interface SheyavaliGameRule {
   valueNote: string;
 }
 
-export const SHEYAVALI_BASE_PRICE = 799; // 4 × 8 (2 modules)
-export const SHEYAVALI_MODULE_INCREMENT = 800; // per additional module in configurator
+export const OWELA_BOARD_PRICES: Record<number, number> = {
+  2: 999,  // Owela 4 × 8 starter set
+  3: 1999, // Owela 4 × 12
+  4: 3999, // Owela 4 × 16
+  5: 4999, // Owela 4 × 20
+  6: 5999, // Owela 4 × 24
+  7: 6999, // Owela 4 × 28
+  8: 7999, // Owela 4 × 32
+};
+
+export function getOwelaBoardLabel(modules: number): string {
+  return modules === 2 ? 'Owela 4 × 8 starter set' : `Owela 4 × ${modules * 4}`;
+}
 
 export function getOwelaBoardPrice(modules: number): number {
-  return SHEYAVALI_BASE_PRICE + (modules - 2) * SHEYAVALI_MODULE_INCREMENT;
+  return OWELA_BOARD_PRICES[modules] ?? OWELA_BOARD_PRICES[2];
 }
 
 export function formatNad(amount: number): string {
@@ -211,3 +222,6 @@ export const SHEYAVALI_BOX_DETAILS = {
   demoDisclaimer:
     'The interactive canvas is a projected CAD-style illustration, not engineering geometry. Product illustrations are schematic. Prices are supplied in Namibian Dollars (N$); checkout prepares an order summary and optional email inquiry—no online card payment is collected.',
 };
+
+export const SHEYAVALI_HERO_IMAGE =
+  '/src/assets/images/sheyavali_owela_kids_1798232881735.jpg';

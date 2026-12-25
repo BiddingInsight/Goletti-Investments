@@ -13,9 +13,11 @@ import { COMPANY_INFO } from '../data/golettiData';
 import {
   SHEYAVALI_BOX_DETAILS,
   SHEYAVALI_GAME_RULES,
+  SHEYAVALI_HERO_IMAGE,
   SHEYAVALI_HIGHLIGHTS,
   SHEYAVALI_PRODUCTS,
   formatNad,
+  getOwelaBoardLabel,
   getOwelaBoardPrice,
   type SheyavaliProductType,
 } from '../data/sheyavaliData';
@@ -188,6 +190,7 @@ export function SheyavaliPage({ onBackToCover, onOpenContact }: SheyavaliPagePro
   const dragRef = useRef<{ active: boolean; lastX: number }>({ active: false, lastX: 0 });
 
   const boardPrice = getOwelaBoardPrice(modules);
+  const boardLabel = getOwelaBoardLabel(modules);
   const totalCount = cart.reduce((sum, item) => sum + item.q, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.q, 0);
   const activeRule =
@@ -508,40 +511,56 @@ export function SheyavaliPage({ onBackToCover, onOpenContact }: SheyavaliPagePro
           </header>
 
           {/* Editorial Hero Masthead */}
-          <section className="relative bg-gradient-to-br from-navy-950 via-navy-900 to-[#145569] text-white px-6 sm:px-10 py-10 sm:py-14">
-            <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.22em] text-gold-300 uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Physical Product · Goletti Investments Namibia</span>
-              </p>
-              <h1 className="mt-3 font-serif text-4xl sm:text-6xl font-semibold leading-[1.03] tracking-tight text-white">
-                More than a game.{' '}
-                <span className="italic font-normal text-gold-300">A piece of home.</span>
-              </h1>
-              <p className="mt-4 text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl">
-                Sheyavali’s Traditional Namibian Board Game Collection unites four classic
-                board games—<strong>Owela</strong>, <strong>12 Men</strong>,{' '}
-                <strong>Chess</strong>, and <strong>Checkers</strong>—plus the bonus{' '}
-                <strong>Uma-Duwa</strong> rope activity in a modular, magnetically linked
-                golden-wood plywood set built for generations.
-              </p>
+          <section className="relative bg-gradient-to-br from-navy-950 via-navy-900 to-[#145569] text-white px-6 sm:px-10 py-10 sm:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-6">
+                <p className="inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.22em] text-gold-300 uppercase">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Physical Product · Goletti Investments Namibia</span>
+                </p>
+                <h1 className="mt-3 font-serif text-4xl sm:text-5xl xl:text-[3.4rem] font-semibold leading-[1.03] tracking-tight text-white">
+                  More than a game.{' '}
+                  <span className="italic font-normal text-gold-300">A piece of home.</span>
+                </h1>
+                <p className="mt-4 text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-xl">
+                  Sheyavali’s Traditional Namibian Board Game Collection unites four classic
+                  board games—<strong>Owela</strong>, <strong>12 Men</strong>,{' '}
+                  <strong>Chess</strong>, and <strong>Checkers</strong>—plus the bonus{' '}
+                  <strong>Uma-Duwa</strong> rope activity in a modular, magnetically linked
+                  golden-wood plywood set built for generations.
+                </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('sheyavali-config')}
-                  className="px-5 py-2.5 rounded-md bg-gold-400 text-navy-950 text-xs font-bold tracking-wide hover:bg-gold-300 transition-colors cursor-pointer"
-                >
-                  Build Your Owela Board ↗
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('sheyavali-shop')}
-                  className="px-5 py-2.5 rounded-md border border-white/35 text-white text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  Browse Replacement Pieces
-                </button>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('sheyavali-config')}
+                    className="px-5 py-2.5 rounded-md bg-gold-400 text-navy-950 text-xs font-bold tracking-wide hover:bg-gold-300 transition-colors cursor-pointer"
+                  >
+                    Build Your Owela Board ↗
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('sheyavali-shop')}
+                    className="px-5 py-2.5 rounded-md border border-white/35 text-white text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    Browse Replacement Pieces
+                  </button>
+                </div>
               </div>
+
+              <figure className="lg:col-span-6 my-0">
+                <div className="relative rounded-[6px] overflow-hidden border-2 border-gold-300/80 shadow-xl bg-navy-950">
+                  <img
+                    src={SHEYAVALI_HERO_IMAGE}
+                    alt="Colorful illustrated Namibian children in bright blue, coral, yellow, and teal outfits playing Owela in a sunlit courtyard"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto block object-cover aspect-[16/9]"
+                  />
+                </div>
+                <figcaption className="mt-2 text-[11px] font-serif italic text-gold-200/95 text-right">
+                  Rooted in Namibia’s sunlit courtyard Owela tradition — bringing generations together through play.
+                </figcaption>
+              </figure>
             </div>
 
             <div className="mt-8 pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-semibold tracking-[0.14em] text-gold-200 uppercase">
@@ -707,7 +726,7 @@ export function SheyavaliPage({ onBackToCover, onOpenContact }: SheyavaliPagePro
                       Selected Configuration
                     </p>
                     <p className="mt-1 text-xs text-slate-700 tabular-nums">
-                      Owela 4 × {modules * 4} · {modules * 16} pits · {modules} magnetic modules · Golden wood
+                      {boardLabel} · {modules * 16} pits · {modules} magnetic modules · Golden wood
                     </p>
                     <p className="mt-2 font-serif text-4xl font-semibold text-navy-950 tabular-nums leading-none">
                       {formatNad(boardPrice)}
@@ -716,10 +735,10 @@ export function SheyavaliPage({ onBackToCover, onOpenContact }: SheyavaliPagePro
 
                   <button
                     type="button"
-                    onClick={() => addToCart(`Owela 4 × ${modules * 4}`, boardPrice)}
+                    onClick={() => addToCart(boardLabel, boardPrice)}
                     className="w-full py-2.5 px-4 rounded-md bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition-colors cursor-pointer"
                   >
-                    {justAdded === `Owela 4 × ${modules * 4}`
+                    {justAdded === boardLabel
                       ? 'Added to Bag ✓'
                       : 'Add Board to Bag +'}
                   </button>
